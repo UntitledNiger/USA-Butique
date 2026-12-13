@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>USA Boutique</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:linear-gradient(to top,#ffffff 0%,#6b7a8f 50%,#2c3e50 100%);background-attachment:fixed;background-repeat:no-repeat;color:#0b1a2e;font-family:'Inter',-apple-system,sans-serif;min-height:100vh;display:flex;justify-content:center}
+
+#splash-screen{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(to top,#ffffff 0%,#6b7a8f 50%,#2c3e50 100%);display:flex;flex-direction:column;justify-content:center;align-items:center;z-index:9999;transition:opacity 0.5s ease-out}
+#splash-screen.fade-out{opacity:0;pointer-events:none}
+.splash-img{width:220px;height:auto;margin-bottom:24px;animation:bounce 2s infinite ease-in-out}
+.splash-text{color:#ffffff;font-size:20px;font-weight:900;letter-spacing:2px;text-transform:uppercase;text-shadow:0 2px 4px rgba(0,0,0,0.3)}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-15px) scale(1.05)}}
+
+.app{width:100%;max-width:440px;padding:16px 16px 96px;position:relative;min-height:100vh;display:flex;flex-direction:column}
+.font-brand{font-family:'Inter',sans-serif;letter-spacing:-0.02em;font-weight:900}
+
+.logo-container{margin-top:30px;margin-bottom:30px;display:flex;flex-direction:column;align-items:center}
+.usa-logo{font-family:'Playfair Display',serif;font-size:72px;font-weight:900;line-height:0.9;letter-spacing:2px;display:flex}
+.usa-logo span{position:relative;display:inline-block;color:#1d4ed8;-webkit-text-stroke:1.5px #ffffff;text-shadow:1px 1px 0px #0b1a2e,-0.5px -0.5px 0px #0b1a2e,2px 2px 6px rgba(0,0,0,0.3)}
+.logo-subtitle{font-family:'Inter',sans-serif;font-size:22px;font-weight:700;color:#ffffff;letter-spacing:1px;margin-top:4px;text-shadow:0 2px 4px rgba(0,0,0,0.3)}
+
+.menu-stack{display:flex;flex-direction:column;gap:14px}
+.menu-btn{width:100%;background:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 100%);color:#fff;border:none;border-radius:20px;padding:20px 24px;font-family:'Inter',sans-serif;font-size:20px;font-weight:600;display:flex;justify-content:space-between;align-items:center;cursor:pointer;box-shadow:0 6px 16px rgba(59,130,246,0.3);transition:transform 0.12s ease}
+.menu-btn:active{transform:scale(0.98)}
+.menu-btn .badge{background:#fff;color:#1d4ed8;font-family:'Inter',sans-serif;font-size:13px;font-weight:800;padding:4px 12px;border-radius:14px;min-width:32px;text-align:center}
+
+.brands-container{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.brand-logo{width:100%;height:70px;object-fit:contain;background:rgba(255,255,255,0.85);border-radius:16px;padding:10px;box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+
+.bottom-subtitle{text-align:center;font-size:15px;font-weight:600;color:#ffffff;margin-top:auto;margin-bottom:20px;padding-top:30px;text-shadow:0 1px 3px rgba(0,0,0,0.5)}
+
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(11,26,46,0.15)}
+.back-btn{background-color:rgba(255,255,255,0.7);backdrop-filter:blur(4px);color:#0b1a2e;border:none;border-radius:14px;padding:10px 16px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.page-title{font-size:24px;color:#ffffff;text-shadow:0 1px 3px rgba(0,0,0,0.4)}
+
+.card{background-color:rgba(255,255,255,0.85);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.5);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,0.08)}
+.input-field{width:100%;background-color:#fff;border:1.5px solid rgba(11,26,46,0.2);border-radius:14px;padding:12px 14px;color:#0b1a2e;font-size:14px;margin-bottom:10px;outline:none}
+.input-field:focus{border-color:#3b82f6}
+.input-field::placeholder{color:#8892b0}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+.btn-green{width:100%;background:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 100%);color:#fff;border:none;border-radius:14px;padding:14px;font-family:'Inter',sans-serif;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(59,130,246,0.3)}
+.btn-green:active{transform:scale(0.98)}
+.btn-dark{background-color:rgba(255,255,255,0.8);color:#1d4ed8;border:1px solid rgba(59,130,246,0.3);border-radius:12px;padding:10px;font-size:13px;font-weight:600;cursor:pointer}
+
+.calc-box{background-color:rgba(11,26,46,0.05);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13px}
+.calc-line{display:flex;justify-content:space-between;color:#2c3e50;margin-bottom:6px}
+.calc-total{display:flex;justify-content:space-between;color:#0b1a2e;font-weight:700;font-size:16px;padding-top:8px;border-top:1px solid rgba(11,26,46,0.1)}
+
+.site-card{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.site-info{min-width:0}
+.site-name{font-size:18px;color:#0b1a2e;margin-bottom:4px;font-weight:700}
+.site-desc{font-size:12px;color:#2c3e50;line-height:1.4}
+.site-note{display:inline-block;margin-top:6px;font-size:11px;color:#1d4ed8;background:rgba(59,130,246,0.15);border:1px solid rgba(59,130,246,0.3);border-radius:8px;padding:2px 8px}
+.site-btn{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 100%);color:#fff;border:none;border-radius:14px;padding:10px 14px;font-family:'Inter',sans-serif;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(59,130,246,0.3)}
+.site-btn:active{transform:scale(0.96)}
+
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;padding:8px 16px 20px;background:linear-gradient(to top,rgba(255,255,255,0.9) 60%,transparent 100%);pointer-events:none}
+.bottom-nav-inner{display:flex;width:100%;max-width:440px;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border:1px solid rgba(11,26,46,0.1);border-radius:20px;padding:8px;box-shadow:0 4px 24px rgba(0,0,0,0.1);pointer-events:auto}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;background:none;border:none;color:#6b8bb5;font-size:11px;font-weight:600;cursor:pointer;border-radius:14px;transition:0.15s}
+.nav-item.active{color:#3b82f6;background:rgba(59,130,246,0.1)}
+.nav-item .nav-icon{font-size:20px;line-height:1}
+.bottom-nav.hidden-nav{display:none}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="splash-screen">
+<!-- Путь к картинке заставки (.jpeg) -->
+<img src="logo/mascot.jpeg" alt="Loading..." class="splash-img" onerror="this.style.display='none'">
+<div class="splash-text">USA Boutique</div>
+</div>
+
+<div class="app">
+<section id="screen-home" class="home-screen">
+    <div class="logo-container">
+        <div class="usa-logo"><span>U</span><span>S</span><span>A</span></div>
+        <div class="logo-subtitle">Boutique</div>
+    </div>
+    
+    <div class="menu-stack">
+        <button class="menu-btn" onclick="openScreen('sites')"><span>🛍️ Сайты</span><span>→</span></button>
+        <button class="menu-btn" onclick="openScreen('cart')"><span>🛒 Корзина</span><span class="badge" id="homeCartCount">0</span></button>
+        <button class="menu-btn" onclick="openScreen('notes')"><span>📝 Заметки</span><span>✎</span></button>
+        <button class="menu-btn" onclick="openScreen('support')"><span>💬 Поддержка</span><span>?</span></button>
+    </div>
+
+    <div class="brands-container">
+        <!-- Пути к логотипам брендов (.jpg) -->
+        <img src="logo/adidas.jpg" class="brand-logo" alt="Adidas" onerror="this.style.display='none'">
+        <img src="logo/nb.jpg" class="brand-logo" alt="New Balance" onerror="this.style.display='none'">
+        <img src="logo/ua.jpg" class="brand-logo" alt="Under Armour" onerror="this.style.display='none'">
+        <img src="logo/lv.jpg" class="brand-logo" alt="Louis Vuitton" onerror="this.style.display='none'">
+    </div>
+
+    <div class="bottom-subtitle">оригинальные вещи из США с доставкой</div>
+</section>
+
+<section id="screen-sites" class="hidden">
+<div class="top-bar"><button class="back-btn" onclick="openScreen('home')">← Главная</button><h2 class="page-title font-brand">Сайты США</h2></div>
+<input type="text" id="siteSearch" class="input-field" placeholder="Поиск магазина (Nike, Amazon...)" oninput="renderSites()">
+<div style="display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px">
+<button class="btn-dark" onclick="filterSites('all')">Все</button>
+<button class="btn-dark" onclick="filterSites('clothes')">Одежда</button>
+<button class="btn-dark" onclick="filterSites('shoes')">Обувь</button>
+<button class="btn-dark" onclick="filterSites('multi')">Маркетплейсы</button>
+</div>
+<div id="sitesList"></div>
+</section>
+
+<section id="screen-cart" class="hidden">
+<div class="top-bar"><button class="back-btn" onclick="openScreen('home')">← Главная</button><h2 class="page-title font-brand">Корзина</h2></div>
+<div class="card">
+<h3 class="font-brand" style="font-size:18px;margin-bottom:4px">Добавить товар</h3>
+<p style="font-size:12px;color:#2c3e50;margin-bottom:12px">Вставьте ссылку с американского сайта</p>
+<input type="url" id="itemUrl" class="input-field" placeholder="Ссылка на товар (https://...)">
+<div class="row-2">
+<input type="number" id="itemPrice" class="input-field" placeholder="Цена в $" oninput="updateCalc()">
+<input type="text" id="itemSize" class="input-field" placeholder="Размер / цвет">
+</div>
+<div class="row-2">
+<select id="weightPreset" class="input-field" onchange="setPresetWeight()">
+<option value="0.3">Футболка (~0.3 кг)</option>
+<option value="0.8">Худи / джинсы (~0.8 кг)</option>
+<option value="1.2" selected>Кроссовки (~1.2 кг)</option>
+<option value="1.8">Куртка (~1.8 кг)</option>
+<option value="0.5">Техника (~0.5 кг)</option>
+</select>
+<input type="number" step="0.1" id="itemWeight" class="input-field" value="1.2" placeholder="Вес (кг)" oninput="updateCalc()">
+</div>
+<div class="calc-box">
+<div class="calc-line"><span>Курс выкупа:</span><span id="rateText">103 ₽ / $</span></div>
+<div class="calc-line"><span>Комиссия (10%):</span><span id="commText">0 ₽</span></div>
+<div class="calc-line"><span>Доставка (190 ₽/100г):</span><span id="delivText">0 ₽</span></div>
+<div class="calc-total"><span>Итого за вещь:</span><span id="itemTotalText">0 ₽</span></div>
+</div>
+<button class="btn-green" onclick="addToCart()">+ Добавить в корзину</button>
+</div>
+<h3 class="font-brand" style="font-size:20px;margin:18px 0 10px; color:#fff; text-shadow:0 1px 3px rgba(0,0,0,0.4);">Выбранные товары (<span id="cartCountLabel">0</span>)</h3>
+<div id="cartItemsContainer"></div>
+<div id="checkoutBox" class="card hidden">
+<input type="text" id="clientComment" class="input-field" placeholder="Комментарий или ваш @username">
+<div class="calc-box">
+<div class="calc-line"><span>Общий расчетный вес:</span><span id="totalWeightText">0 кг</span></div>
+<div class="calc-total"><span>Итого к оплате:</span><span id="cartGrandTotal">0 ₽</span></div>
+</div>
+<button class="btn-green" onclick="sendOrder()">Оформить заявку</button>
+</div>
+</section>
+
+<section id="screen-notes" class="hidden">
+<div class="top-bar"><button class="back-btn" onclick="openScreen('home')">← Главная</button><h2 class="page-title font-brand">Заметки</h2></div>
+<div class="card">
+<p style="font-size:13px;color:#2c3e50;margin-bottom:12px">Сохраняйте свои размеры (US/EU), ссылки на вещи или список покупок.</p>
+<textarea id="notesArea" class="input-field" rows="9" placeholder="Например:&#10;- Кроссовки Nike: 10 US (43 EU)&#10;- Худи Carhartt: размер L"></textarea>
+<button class="btn-green" onclick="saveNotes()">Сохранить заметки</button>
+<p id="noteSavedMsg" class="hidden" style="text-align:center;color:#3b82f6;font-size:12px;margin-top:8px">✓ Сохранено</p>
+</div>
+</section>
+
+<section id="screen-support" class="hidden">
+<div class="top-bar"><button class="back-btn" onclick="openScreen('home')">← Главная</button><h2 class="page-title font-brand">Поддержка</h2></div>
+<div class="card">
+<h3 class="font-brand" style="font-size:18px;margin-bottom:8px">Как работает выкуп?</h3>
+<p style="font-size:13px;color:#0b1a2e;line-height:1.5;margin-bottom:12px">1. Выбираете вещь на любом сайте США и добавляете ссылку в корзину.<br>2. Мы выкупаем товар на наш склад в штате Иллинойс (г. Чикаго). В стоимость уже включён налог штата (10.25%).<br>3. Отправляем посылку авиадоставкой (30–45 дней до РФ).</p>
+<div class="calc-box" style="margin-bottom:0">
+<div class="calc-line"><span>Актуальный курс:</span><span style="color:#0b1a2e">103 ₽ / $</span></div>
+<div class="calc-line"><span>Тариф доставки:</span><span style="color:#0b1a2e">190 ₽ за 100 г</span></div>
+<div class="calc-line" style="margin-bottom:0"><span>Комиссия байера:</span><span style="color:#0b1a2e">10%</span></div>
+</div>
+</div>
+<div class="card" style="text-align:center">
+<h3 class="font-brand" style="font-size:18px;margin-bottom:6px">Остались вопросы?</h3>
+<p style="font-size:13px;color:#2c3e50;margin-bottom:14px">Напишите менеджеру напрямую в Telegram.</p>
+<button class="btn-green" onclick="openSupportChat()">Написать менеджеру ↗</button>
+</div>
+</section>
+</div>
+
+<div class="bottom-nav hidden-nav" id="bottomNav">
+<div class="bottom-nav-inner">
+<button class="nav-item" onclick="openScreen('home')"><span class="nav-icon">🏠</span><span>Главная</span></button>
+<button class="nav-item" onclick="openScreen('sites')"><span class="nav-icon">🛍️</span><span>Сайты</span></button>
+<button class="nav-item" onclick="openScreen('cart')"><span class="nav-icon">🛒</span><span>Корзина</span></button>
+<button class="nav-item" onclick="openScreen('notes')"><span class="nav-icon">📝</span><span>Заметки</span></button>
+<button class="nav-item" onclick="openScreen('support')"><span class="nav-icon">💬</span><span>Помощь</span></button>
+</div>
+</div>
+
+<script>
+window.addEventListener('load',()=>{setTimeout(()=>{const s=document.getElementById('splash-screen');s.classList.add('fade-out');setTimeout(()=>s.remove(),500)},1500)});
+let tg=null;if(window.Telegram&&window.Telegram.WebApp){tg=window.Telegram.WebApp;tg.ready();tg.expand();if(tg.setHeaderColor)tg.setHeaderColor('#ffffff');if(tg.setBackgroundColor)tg.setBackgroundColor('#ffffff');}
+
+const USD_RATE=103, COMMISSION=10, DELIVERY_PER_KG=1900, MANAGER_USERNAME="tram_parram";
+const stores=[
+{name:"Ashford",desc:"Часы, очки, парфюм, сумки.",cat:"multi",url:"https://www.ashford.com/"},
+{name:"Jomashop",desc:"Часы, очки, парфюм, сумки.",cat:"multi",url:"https://www.jomashop.com/"},
+{name:"Crocs",desc:"Скидки до 60% на классические модели.",cat:"shoes",url:"https://www.crocs.com/"},
+{name:"Nike",desc:"Доп. скидка 25% по промокоду BFriday.",cat:"shoes",url:"https://www.nike.com/"},
+{name:"Adidas",desc:"Скидки до 60% на обувь и одежду.",cat:"shoes",url:"https://www.adidas.com/us"},
+{name:"Puma",desc:"Скидки до 60% без промокода.",cat:"shoes",url:"https://us.puma.com/us/en"},
+{name:"Timberland",desc:"Скидки до 40%.",cat:"shoes",url:"https://www.timberland.com/en-us/c/featured-collections/promotion-91612?sort=priceLowToHigh"},
+{name:"Joe's New Balance Outlet",desc:"Доп. скидка 40% на выделенный ассортимент.",cat:"shoes",url:"https://www.joesnewbalanceoutlet.com/"},
+{name:"Finish Line",desc:"Стоковый сайт спортивной обуви.",cat:"shoes",url:"https://www.finishline.com/"},
+{name:"DKNY",desc:"Скидки 50% с промокодом.",cat:"clothes",url:"https://www.dkny.com/"},
+{name:"Armani Exchange",desc:"Скидки до 40%.",cat:"clothes",url:"https://www.armani.com/en-us/armani-exchange/experience/"},
+{name:"Lacoste",desc:"Скидки до 50%.",cat:"clothes",url:"https://www.lacoste.com/us/sale-2/?sortBy=price-low-to-high"},
+{name:"Michael Kors",desc:"Скидка уже в цене — 25%.",cat:"clothes",url:"https://www.michaelkors.com/ca/en/"},
+{name:"Coach Outlet",desc:"Доп. скидка 25%.",cat:"clothes",url:"https://www.coachoutlet.com/"},
+{name:"Calvin Klein",desc:"Доп. скидка 20% в корзине.",cat:"clothes",url:"https://www.calvinklein.us/en"},
+{name:"Tommy Hilfiger",desc:"Доп. скидка 25% от $225.",cat:"clothes",url:"https://usa.tommy.com/en"},
+{name:"Victoria's Secret",desc:"Много позиций на скидке.",cat:"clothes",url:"https://www.victoriassecret.com/us/"},
+{name:"Alo Yoga",desc:"Скидка 30% на весь сайт.",cat:"clothes",url:"https://www.aloyoga.com/"},
+{name:"The North Face",desc:"Скидка 30% от $250.",cat:"clothes",url:"https://www.thenorthface.com/en-us"},
+{name:"The Outnet",desc:"Люксовые бренды одежды и обуви.",cat:"clothes",url:"https://www.theoutnet.com/en-us/"},
+{name:"SSENSE (женский sale)",desc:"Дизайнерская одежда и аксессуары.",cat:"clothes",url:"https://www.ssense.com/en-us/women/sale"},
+{name:"SSENSE (мужской sale)",desc:"Дизайнерская одежда и аксессуары.",cat:"clothes",url:"https://www.ssense.com/en-us/men/sale"},
+{name:"ShopSimon",desc:"Аутлет (мультибренд).",cat:"multi",url:"https://shop.simon.com/"},
+{name:"Nordstrom",desc:"Аутлет-распродажа до 60%.",cat:"multi",url:"https://www.nordstrom.com/",note:"с VPN"},
+{name:"Macy's",desc:"Мультибренд, распродажа.",cat:"multi",url:"https://www.macys.com/",note:"без VPN"},
+{name:"Nordstrom Rack",desc:"Аутлет с большими скидками.",cat:"multi",url:"https://www.nordstromrack.com/",note:"с VPN"},
+{name:"Amazon",desc:"Одежда, техника, аксессуары.",cat:"multi",url:"https://www.amazon.com"},
+{name:"Sephora",desc:"Косметика и парфюмерия.",cat:"multi",url:"https://www.sephora.com/sale"}
+];
+
+let currentSiteCat='all', cart=[];
+
+function openScreen(name){
+['home','sites','cart','notes','support'].forEach(s=>document.getElementById('screen-'+s).classList.add('hidden'));
+document.getElementById('screen-'+name).classList.remove('hidden');
+window.scrollTo(0,0);
+updateBottomNav(name);
+}
+
+function updateBottomNav(activeName){
+const nav=document.getElementById('bottomNav');
+if(activeName==='home'){nav.classList.add('hidden-nav');}else{nav.classList.remove('hidden-nav');}
+const items=nav.querySelectorAll('.nav-item');
+const screens=['home','sites','cart','notes','support'];
+items.forEach((item,idx)=>item.classList.toggle('active',screens[idx]===activeName));
+}
+
+function renderSites(){
+const list=document.getElementById('sitesList');
+const q=document.getElementById('siteSearch').value.toLowerCase();
+list.innerHTML='';
+stores.filter(st=>(currentSiteCat==='all'||st.cat===currentSiteCat)&&(st.name.toLowerCase().includes(q)||st.desc.toLowerCase().includes(q))).forEach(st=>{
+const div=document.createElement('div');div.className='card site-card';
+const info=document.createElement('div');info.className='site-info';
+const name=document.createElement('div');name.className='site-name font-brand';name.textContent=st.name;
+const desc=document.createElement('div');desc.className='site-desc';desc.textContent=st.desc;
+info.appendChild(name);info.appendChild(desc);
+if(st.note){const note=document.createElement('span');note.className='site-note';note.textContent=st.note;info.appendChild(note);}
+const btn=document.createElement('button');btn.className='site-btn';btn.textContent='Открыть ↗';
+btn.onclick=()=>openLink(st.url);
+div.appendChild(info);div.appendChild(btn);list.appendChild(div);
+});
+}
+
+function filterSites(cat){currentSiteCat=cat;renderSites();}
+
+function openLink(url){if(tg&&tg.initData){tg.openLink(url);}else{window.open(url,'_blank');}}
+
+function calcItem(usd,weight){
+const base=usd*USD_RATE, comm=base*(COMMISSION/100), deliv=weight*DELIVERY_PER_KG;
+return{comm:Math.round(comm),deliv:Math.round(deliv),total:Math.round(base+comm+deliv)};
+}
+
+function setPresetWeight(){document.getElementById('itemWeight').value=document.getElementById('weightPreset').value;updateCalc();}
+
+function updateCalc(){
+const usd=parseFloat(document.getElementById('itemPrice').value)||0, weight=parseFloat(document.getElementById('itemWeight').value)||0;
+if(usd<=0){document.getElementById('commText').innerText='0 ₽';document.getElementById('delivText').innerText='0 ₽';document.getElementById('itemTotalText').innerText='0 ₽';return;}
+const res=calcItem(usd,weight);
+document.getElementById('commText').innerText=res.comm.toLocaleString('ru-RU')+' ₽';
+document.getElementById('delivText').innerText=res.deliv.toLocaleString('ru-RU')+' ₽';
+document.getElementById('itemTotalText').innerText=res.total.toLocaleString('ru-RU')+' ₽';
+}
+
+function addToCart(){
+const url=document.getElementById('itemUrl').value.trim(), usd=parseFloat(document.getElementById('itemPrice').value);
+const weight=parseFloat(document.getElementById('itemWeight').value)||0.5, size=document.getElementById('itemSize').value.trim()||'не указан';
+if(!url||!usd||usd<=0){alert('Введите ссылку на товар и цену в долларах');return;}
+const res=calcItem(usd,weight);
+cart.push({url,usd,weight,size,totalRub:res.total});
+document.getElementById('itemUrl').value='';document.getElementById('itemPrice').value='';document.getElementById('itemSize').value='';
+updateCalc();renderCart();
+if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred('success');
+}
+
+function removeCartItem(idx){cart.splice(idx,1);renderCart();}
+
+function renderCart(){
+document.getElementById('homeCartCount').innerText=cart.length;
+document.getElementById('cartCountLabel').innerText=cart.length;
+const box=document.getElementById('cartItemsContainer'), checkout=document.getElementById('checkoutBox');
+if(cart.length===0){box.innerHTML='<div class="card" style="text-align:center;color:#2c3e50;font-size:13px">Корзина пока пуста</div>';checkout.classList.add('hidden');return;}
+checkout.classList.remove('hidden');
+box.innerHTML='';
+let sum=0,wSum=0;
+cart.forEach((item,idx)=>{
+sum+=item.totalRub;wSum+=item.weight;
+const el=document.createElement('div');el.className='card';
+el.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><div style="overflow:hidden;padding-right:10px"><div style="font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0b1a2e">'+item.url+'</div><div style="font-size:12px;color:#2c3e50;margin-top:4px">$'+item.usd+' • '+item.size+' • ~'+item.weight+' кг</div></div><div style="text-align:right;shrink:0"><div class="font-brand" style="font-size:18px;color:#1d4ed8">'+item.totalRub.toLocaleString('ru-RU')+' ₽</div><button onclick="removeCartItem('+idx+')" style="background:none;border:none;color:#ef4444;font-size:12px;cursor:pointer;margin-top:4px">Удалить</button></div></div>';
+box.appendChild(el);
+});
+document.getElementById('totalWeightText').innerText=wSum.toFixed(1)+' кг';
+document.getElementById('cartGrandTotal').innerText=sum.toLocaleString('ru-RU')+' ₽';
+}
+
+function sendOrder(){
+if(cart.length===0)return;
+const payload={items:cart,totalRub:cart.reduce((a,b)=>a+b.totalRub,0),totalWeight:cart.reduce((a,b)=>a+b.weight,0).toFixed(1),comment:document.getElementById('clientComment').value.trim()};
+if(tg&&tg.initData){tg.sendData(JSON.stringify(payload));}else{alert('Заявка сформирована:\n'+JSON.stringify(payload,null,2));}
+}
+
+function saveNotes(){
+localStorage.setItem('usa_boutique_notes',document.getElementById('notesArea').value);
+const msg=document.getElementById('noteSavedMsg');msg.classList.remove('hidden');setTimeout(()=>msg.classList.add('hidden'),2000);
+}
+
+function openSupportChat(){
+const url='https://t.me/'+MANAGER_USERNAME;
+if(tg&&tg.initData){tg.openTelegramLink(url);}else{window.open(url,'_blank');}
+}
+
+document.getElementById('notesArea').value=localStorage.getItem('usa_boutique_notes')||'';
+document.getElementById('rateText').innerText=USD_RATE+' ₽ / $';
+updateCalc();renderSites();renderCart();
+</script>
+</body>
+</html>
